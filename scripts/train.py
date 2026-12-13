@@ -1,6 +1,8 @@
 """End-to-end pipeline: EDA -> tuning -> model selection -> evaluation -> explainability
 -> retention economics -> scored customer list -> saved deployment model.
 
+Writes result tables to reports/, charts to graphs/ and the model to models/.
+
 Usage:
     python scripts/train.py            # full run (~10-20 min on 4 cores)
     python scripts/train.py --quick    # smoke test with tiny search budgets

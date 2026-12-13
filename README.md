@@ -2,6 +2,8 @@
 
 **FINA 4930 Final Project.** A machine-learning system that tells a bank's card division **which cardholders are about to close their accounts, why, and which of them are worth spending a retention offer on.**
 
+**Full write-up:** [`FINA4930_Credit_Card_Churn_Report.docx`](FINA4930_Credit_Card_Churn_Report.docx), a 23-page Word report covering the business problem, data, methodology, results, retention economics, recommendations, limitations, a glossary and likely judge questions. All charts are in [`graphs/`](graphs/).
+
 | | |
 |---|---|
 | **Stakeholder** | VP of Customer Retention, card division |
@@ -59,7 +61,7 @@ On the hold-out set this rule contacts **9% of customers**, 91% of whom really w
 | **Model: expected value > 0 (recommended)** | **9%** | **51%** | **+$18,300** | **+$90,400** |
 | Perfect foresight (upper bound) | 9% | 58% | +$21,500 | +$105,900 |
 
-The EV rule deliberately skips low-value churners: a customer who generates $20 a year is not worth a $50 incentive. The model-driven policy stays profitable under every combination of save rate (10-50%) and incentive cost ($25-$150) tested: **+$15K to +$173K per 10,000 customers**, contacting only 5-11% of them (`reports/figures/13_sensitivity_heatmap.png`). It re-optimises who to contact as the economics change, so it can never do worse than doing nothing, whereas blanket offers lose money in every scenario.
+The EV rule deliberately skips low-value churners: a customer who generates $20 a year is not worth a $50 incentive. The model-driven policy stays profitable under every combination of save rate (10-50%) and incentive cost ($25-$150) tested: **+$15K to +$173K per 10,000 customers**, contacting only 5-11% of them (`graphs/13_sensitivity_heatmap.png`). It re-optimises who to contact as the economics change, so it can never do worse than doing nothing, whereas blanket offers lose money in every scenario.
 
 ## 3. Approach
 
@@ -95,16 +97,18 @@ raw CSV ─► clean (drop leakage + redundant cols) ─► 80/20 stratified spl
 
 **Why LightGBM?** We apply the **one-standard-error rule**: take the simplest model whose CV score is within one standard error of the best. LightGBM, XGBoost and the stack are statistically tied; LightGBM is simpler than the stack and fastest to score. The linear model and SVM are clearly worse because churn here is driven by thresholds and interactions (e.g. low transaction counts matter most when the count is also *falling* and the customer holds few products), which trees capture natively. The F1-optimal threshold (0.44) is chosen on training folds only, never on the test set.
 
-**Explainability.** SHAP values give global drivers (`08_shap_importance.png`), the shape of each effect (`09_shap_dependence.png`) and **per-customer reason codes** that a retention agent can read before calling, e.g. *"Transactions, last 12m = 42; Spend change Q4 vs Q1 = 0.44; Products held with bank = 1"*. A logistic regression provides an interpretable benchmark (`10_logistic_coefficients.png`).
+**Explainability.** SHAP values give global drivers (`graphs/08_shap_importance.png`), the shape of each effect (`graphs/09_shap_dependence.png`) and **per-customer reason codes** that a retention agent can read before calling, e.g. *"Transactions, last 12m = 42; Spend change Q4 vs Q1 = 0.44; Products held with bank = 1"*. A logistic regression provides an interpretable benchmark (`graphs/10_logistic_coefficients.png`).
 
 ## 4. Key charts
 
+All 14 charts are in [`graphs/`](graphs/).
+
 | | |
 |---|---|
-| ![Churn by behaviour](reports/figures/01_churn_rate_by_behavior.png) | ![Model comparison](reports/figures/03_model_comparison.png) |
-| ![Cumulative gains](reports/figures/05_cumulative_gains.png) | ![SHAP importance](reports/figures/08_shap_importance.png) |
-| ![Ablation](reports/figures/11_feature_group_ablation.png) | ![Profit curve](reports/figures/12_profit_curve.png) |
-| ![Sensitivity](reports/figures/13_sensitivity_heatmap.png) | ![Risk vs value](reports/figures/14_risk_value_map_existing.png) |
+| ![Churn by behaviour](graphs/01_churn_rate_by_behavior.png) | ![Model comparison](graphs/03_model_comparison.png) |
+| ![Cumulative gains](graphs/05_cumulative_gains.png) | ![SHAP importance](graphs/08_shap_importance.png) |
+| ![Ablation](graphs/11_feature_group_ablation.png) | ![Profit curve](graphs/12_profit_curve.png) |
+| ![Sensitivity](graphs/13_sensitivity_heatmap.png) | ![Risk vs value](graphs/14_risk_value_map_existing.png) |
 
 ## 5. Retention economics: assumptions
 
@@ -126,6 +130,7 @@ These are industry ballparks, **not** facts in the dataset, and all of them live
 ## 6. Repository layout
 
 ```
+FINA4930_Credit_Card_Churn_Report.docx   full written report (Word)
 data/raw/BankChurners.csv          original Kaggle file
 src/churn/
   config.py                        paths, feature groups, business assumptions
@@ -137,11 +142,12 @@ src/churn/
   explain.py                       SHAP drivers and per-customer reason codes
   plots.py                         all charts
 scripts/
-  train.py                         end-to-end pipeline (writes everything in reports/ and models/)
+  train.py                         end-to-end pipeline (writes reports/, graphs/ and models/)
   score.py                         score a new customer file -> action list
-notebooks/churn_analysis.ipynb     narrative walkthrough (executed; reads reports/)
+notebooks/churn_analysis.ipynb     narrative walkthrough (executed; reads reports/ and graphs/)
 models/                            churn_model.joblib + model_metadata.json
-reports/                           CSV tables + figures/ (14 charts)
+reports/                           CSV result tables
+graphs/                            all 14 charts (PNG)
 tests/                             unit tests (leakage, target, economics, champion rule)
 ```
 
