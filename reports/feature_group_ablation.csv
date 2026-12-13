@@ -1,0 +1,5 @@
+feature_set,n_raw_features,cv_pr_auc_mean,cv_pr_auc_std,cv_roc_auc_mean
+Demographics,6,0.1728,0.0073,0.5296
++ Account profile,10,0.2538,0.0141,0.6377
++ Engagement,12,0.4806,0.0215,0.787
++ Spending & balances,18,0.9739,0.0063,0.9939

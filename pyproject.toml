@@ -1,0 +1,12 @@
+[project]
+name = "churn"
+version = "1.0.0"
+description = "Credit card customer churn prediction and retention targeting (FINA 4930 final project)"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

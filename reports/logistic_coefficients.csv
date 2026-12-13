@@ -1,0 +1,40 @@
+feature,coef,label,odds_ratio_per_sd
+Customer_Age,0.1492,Customer age,1.161
+Dependent_count,0.2154,Dependents,1.2403
+Months_on_book,-0.1265,Tenure (months),0.8812
+Total_Relationship_Count,1.1291,Products held with bank,3.0929
+Credit_Limit,-0.0602,Credit limit,0.9415
+Months_Inactive_12_mon,0.5625,Inactive months (last 12),1.755
+Contacts_Count_12_mon,0.5051,Contacts with bank (last 12m),1.6571
+Total_Trans_Amt,3.8505,"Spend, last 12m ($)",47.0146
+Total_Trans_Ct,-7.0666,"Transactions, last 12m",0.0009
+Total_Amt_Chng_Q4_Q1,-0.1515,Spend change Q4 vs Q1,0.8595
+Total_Ct_Chng_Q4_Q1,-0.6185,Transaction count change Q4 vs Q1,0.5387
+Total_Revolving_Bal,-0.5523,Revolving balance ($),0.5756
+Avg_Utilization_Ratio,0.0012,Credit utilization,1.0012
+Avg_Trans_Value,-0.7877,Average ticket size ($),0.4549
+Zero_Revolving_Bal,0.3277,Carries no revolving balance,1.3878
+Trans_Ct_per_Product,2.8026,Transactions per product held,16.4871
+Gender_F,0.7409,Gender F,2.0978
+Gender_M,0.0,Gender M,1.0
+Education_Level_College,-0.0985,Education Level College,0.9062
+Education_Level_Doctorate,0.2062,Education Level Doctorate,1.229
+Education_Level_Graduate,-0.1248,Education Level Graduate,0.8827
+Education_Level_High School,0.0,Education Level High School,1.0
+Education_Level_Post-Graduate,0.1858,Education Level Post-Graduate,1.2042
+Education_Level_Uneducated,0.0002,Education Level Uneducated,1.0002
+Education_Level_Unknown,-0.0797,Education Level Unknown,0.9234
+Marital_Status_Divorced,-0.1527,Marital Status Divorced,0.8584
+Marital_Status_Married,-0.351,Marital Status Married,0.704
+Marital_Status_Single,0.0551,Marital Status Single,1.0566
+Marital_Status_Unknown,0.015,Marital Status Unknown,1.0151
+Income_Category_$120K +,0.5772,Income Category $120K +,1.781
+Income_Category_$40K - $60K,-0.049,Income Category $40K - $60K,0.9522
+Income_Category_$60K - $80K,0.1281,Income Category $60K - $80K,1.1367
+Income_Category_$80K - $120K,0.2529,Income Category $80K - $120K,1.2877
+Income_Category_Less than $40K,-0.0552,Income Category Less than $40K,0.9463
+Income_Category_Unknown,-0.0782,Income Category Unknown,0.9248
+Card_Category_Blue,-0.455,Card Category Blue,0.6344
+Card_Category_Gold,0.7525,Card Category Gold,2.1223
+Card_Category_Platinum,0.8075,Card Category Platinum,2.2423
+Card_Category_Silver,-0.2093,Card Category Silver,0.8111

@@ -1,0 +1,96 @@
+CLIENTNUM,churn_probability,risk_decile,clv,annual_revenue,expected_offer_value,action,top_risk_drivers,Card_Category,Total_Trans_Ct,Total_Ct_Chng_Q4_Q1,Months_Inactive_12_mon,Contacts_Count_12_mon,Total_Revolving_Bal,Total_Relationship_Count
+789175683,0.9815,1,1000.51,427.32,273.94,Retention offer,"Average ticket size ($) = $118; Spend, last 12m ($) = $8,352; Transactions, last 12m = 71",Silver,71,0.821,3,2,2517,2
+710662158,0.977,1,765.47,332.8,203.55,Retention offer,"Transactions, last 12m = 41; Spend, last 12m ($) = $2,051; Products held with bank = 1",Blue,41,1.05,3,3,2517,1
+711410958,0.7471,2,971.79,415.77,188.96,Retention offer,"Average ticket size ($) = $110; Spend, last 12m ($) = $7,582; Revolving balance ($) = $2,517",Blue,69,0.917,2,3,2517,2
+710096658,0.9538,1,609.84,270.22,152.88,Retention offer,"Transactions, last 12m = 42; Spend, last 12m ($) = $2,191; Spend change Q4 vs Q1 = 0.44",Blue,42,0.5,3,3,1978,4
+769323183,0.7507,2,766.77,333.33,143.96,Retention offer,"Transactions, last 12m = 44; Spend, last 12m ($) = $2,086; Revolving balance ($) = $2,517",Blue,44,0.76,2,3,2517,6
+718476033,0.7517,2,731.78,319.26,136.34,Retention offer,"Spend, last 12m ($) = $2,444; Transactions, last 12m = 49; Contacts with bank (last 12m) = 5",Blue,49,0.633,3,5,2355,5
+718345233,0.6958,2,759.98,330.6,128.0,Retention offer,"Transactions, last 12m = 41; Revolving balance ($) = $2,517; Transaction count change Q4 vs Q1 = 0.52",Blue,41,0.519,3,3,2517,6
+709334658,0.6861,2,764.5,332.42,126.36,Retention offer,"Transactions, last 12m = 51; Spend change Q4 vs Q1 = 0.49; Spend, last 12m ($) = $2,025",Blue,51,0.378,2,5,2517,4
+710044308,0.9669,1,506.02,228.48,125.63,Retention offer,"Transactions, last 12m = 47; Spend, last 12m ($) = $2,480; Products held with bank = 2",Blue,47,0.567,2,2,1594,2
+708697983,0.5844,2,908.22,390.21,124.69,Retention offer,"Average ticket size ($) = $112; Spend, last 12m ($) = $8,766; Products held with bank = 2",Blue,78,0.814,2,2,2156,2
+718934058,0.6615,2,778.33,337.98,122.62,Retention offer,"Transactions, last 12m = 51; Spend, last 12m ($) = $2,396; Revolving balance ($) = $2,517",Blue,51,0.5,3,2,2517,4
+719038008,0.9666,1,474.91,215.97,116.55,Retention offer,"Transactions, last 12m = 41; Transaction count change Q4 vs Q1 = 0.24; Average ticket size ($) = $119",Blue,41,0.242,2,2,1192,3
+779400183,0.5944,2,781.62,339.3,105.19,Retention offer,"Spend, last 12m ($) = $2,484; Transactions, last 12m = 55; Revolving balance ($) = $2,517",Blue,55,0.774,3,4,2517,3
+788465583,0.8362,2,520.24,234.2,104.77,Retention offer,"Transactions, last 12m = 52; Products held with bank = 2; Spend, last 12m ($) = $3,029",Blue,52,0.733,3,3,1573,2
+710180958,0.6113,2,748.57,326.01,103.68,Retention offer,"Transactions, last 12m = 31; Transaction count change Q4 vs Q1 = 0.48; Revolving balance ($) = $2,517",Blue,31,0.476,2,3,2517,5
+821872758,0.5566,2,768.08,333.85,92.74,Retention offer,"Transactions, last 12m = 49; Revolving balance ($) = $2,517; Spend, last 12m ($) = $2,121",Silver,49,0.531,2,4,2517,4
+825756333,0.6855,2,579.36,257.97,88.14,Retention offer,"Transactions, last 12m = 48; Spend, last 12m ($) = $2,118; Credit utilization = 0.92",Blue,48,0.778,3,1,1885,4
+769574883,0.5556,2,730.03,318.55,86.14,Retention offer,"Transactions, last 12m = 37; Transaction count change Q4 vs Q1 = 0.28; Revolving balance ($) = $2,517",Blue,37,0.276,1,3,2517,3
+709253433,0.6553,2,599.73,266.16,85.84,Retention offer,"Spend, last 12m ($) = $2,448; Spend change Q4 vs Q1 = 0.36; Transactions, last 12m = 58",Blue,58,0.45,1,2,1912,2
+789893808,0.9369,2,383.22,179.1,85.5,Retention offer,"Transactions, last 12m = 38; Spend, last 12m ($) = $2,100; Transaction count change Q4 vs Q1 = 0.41",Silver,38,0.407,2,3,1230,6
+720801033,0.5238,2,739.2,322.24,79.5,Retention offer,"Transactions, last 12m = 27; Spend change Q4 vs Q1 = 0.37; Transaction count change Q4 vs Q1 = 0.42",Blue,27,0.421,2,3,2517,3
+709693833,0.7134,2,508.86,229.62,78.88,Retention offer,"Transactions, last 12m = 44; Spend, last 12m ($) = $2,468; Transaction count change Q4 vs Q1 = 0.42",Blue,44,0.419,3,0,1605,6
+771742533,0.729,2,485.47,220.22,76.68,Retention offer,"Spend, last 12m ($) = $937; Transactions, last 12m = 28; Transaction count change Q4 vs Q1 = 0.56",Blue,28,0.556,1,2,1718,5
+721129383,0.4902,2,777.03,337.46,76.43,Retention offer,"Spend, last 12m ($) = $2,361; Transactions, last 12m = 42; Revolving balance ($) = $2,517",Blue,42,0.826,1,2,2517,3
+710120358,0.5158,2,710.93,310.88,73.06,Retention offer,"Transactions, last 12m = 37; Spend, last 12m ($) = $2,229; Spend change Q4 vs Q1 = 0.56",Blue,37,0.762,2,4,2312,6
+712571883,0.5815,2,607.08,269.12,71.25,Retention offer,"Transactions, last 12m = 58; Spend change Q4 vs Q1 = 0.99; Average ticket size ($) = $81",Silver,58,0.706,3,2,1658,1
+717128283,0.4788,2,742.71,323.65,68.45,Retention offer,"Transactions, last 12m = 33; Spend, last 12m ($) = $2,305; Revolving balance ($) = $2,409",Blue,33,0.941,2,2,2409,5
+793059108,0.7735,2,400.87,186.2,65.09,Retention offer,"Spend, last 12m ($) = $893; Transactions, last 12m = 22; Spend change Q4 vs Q1 = 0.43",Blue,22,0.375,2,3,1440,6
+720868683,0.7587,2,406.28,188.37,64.03,Retention offer,"Transactions, last 12m = 37; Spend change Q4 vs Q1 = 0.49; Transaction count change Q4 vs Q1 = 0.37",Blue,37,0.37,2,3,1343,5
+711835758,0.5279,2,629.72,278.22,63.2,Retention offer,"Transactions, last 12m = 35; Transaction count change Q4 vs Q1 = 0.25; Inactive months (last 12) = 5",Blue,35,0.25,5,3,2099,4
+772204758,0.7821,2,371.51,174.39,59.54,Retention offer,"Transactions, last 12m = 46; Spend, last 12m ($) = $2,306; Customer age = 42",Blue,46,0.643,2,2,1165,3
+772687983,0.5602,2,564.33,251.92,59.46,Retention offer,"Average ticket size ($) = $86; Transactions, last 12m = 56; Spend change Q4 vs Q1 = 0.92",Blue,56,0.556,3,3,1498,5
+713447583,0.436,2,755.51,328.8,59.08,Retention offer,"Average ticket size ($) = $94; Spend, last 12m ($) = $5,480; Transactions, last 12m = 58",Blue,58,0.933,3,2,2055,5
+778137108,0.4344,2,758.34,329.94,59.03,Retention offer,"Transactions, last 12m = 47; Spend change Q4 vs Q1 = 0.46; Transaction count change Q4 vs Q1 = 0.31",Blue,47,0.306,1,2,2517,6
+719238183,0.763,2,369.57,173.61,56.31,Retention offer,"Spend, last 12m ($) = $2,238; Transactions, last 12m = 45; Spend change Q4 vs Q1 = 0.52",Blue,45,0.607,2,3,1167,3
+775112958,0.9738,1,228.08,116.71,45.72,Retention offer,"Average ticket size ($) = $108; Spend, last 12m ($) = $7,781; Revolving balance ($) = $0",Blue,72,0.895,3,3,0,2
+717859233,0.2969,2,1000.88,427.47,44.52,Retention offer,"Average ticket size ($) = $102; Spend, last 12m ($) = $8,362; Revolving balance ($) = $2,517",Blue,82,0.64,3,2,2517,1
+716162583,0.3768,2,760.99,331.0,44.22,Retention offer,"Revolving balance ($) = $2,517; Spend, last 12m ($) = $1,931; Transactions, last 12m = 57",Blue,57,0.425,2,3,2517,6
+716657058,0.8394,2,272.58,134.61,43.02,Retention offer,"Transactions, last 12m = 37; Products held with bank = 2; Transaction count change Q4 vs Q1 = 0.54",Blue,37,0.542,3,3,926,2
+709012083,0.3703,2,763.04,331.83,42.73,Retention offer,"Transactions, last 12m = 45; Spend, last 12m ($) = $2,010; Revolving balance ($) = $2,514",Blue,45,0.731,3,4,2514,3
+714926508,0.4337,2,601.03,266.68,38.38,Retention offer,"Transactions, last 12m = 46; Spend, last 12m ($) = $2,275; Transaction count change Q4 vs Q1 = 0.44",Silver,46,0.438,4,2,1938,5
+788811558,0.4657,2,535.53,240.34,36.11,Retention offer,"Average ticket size ($) = $121; Spend, last 12m ($) = $7,847; Transactions, last 12m = 65",Blue,65,0.857,3,3,1022,1
+714566958,0.5352,2,447.05,204.76,35.51,Retention offer,"Transactions, last 12m = 40; Spend, last 12m ($) = $2,291; Contacts with bank (last 12m) = 5",Blue,40,0.6,2,5,1420,4
+718837683,0.507,2,476.26,216.51,35.18,Retention offer,"Transactions, last 12m = 50; Spend, last 12m ($) = $2,394; Transaction count change Q4 vs Q1 = 0.47",Blue,50,0.471,3,4,1505,6
+719836083,0.4613,2,518.22,233.38,32.86,Retention offer,"Transactions, last 12m = 34; Transaction count change Q4 vs Q1 = 0.17; Spend change Q4 vs Q1 = 0.29",Blue,34,0.172,4,2,1752,3
+715401633,0.3901,2,614.02,271.9,30.5,Retention offer,"Transactions, last 12m = 38; Spend, last 12m ($) = $2,111; Transaction count change Q4 vs Q1 = 0.46",Blue,38,0.462,1,2,2002,3
+718830183,0.3329,2,738.91,322.12,30.45,Retention offer,"Transactions, last 12m = 29; Revolving balance ($) = $2,517; Transaction count change Q4 vs Q1 = 0.38",Blue,29,0.381,2,4,2517,5
+790225758,0.8777,2,207.23,108.33,30.29,Retention offer,"Transactions, last 12m = 47; Spend, last 12m ($) = $2,262; Transaction count change Q4 vs Q1 = 0.42",Blue,47,0.424,3,3,620,6
+720673008,0.7778,2,246.21,124.0,29.68,Retention offer,"Transactions, last 12m = 47; Spend, last 12m ($) = $1,771; Transaction count change Q4 vs Q1 = 0.52",Blue,47,0.516,3,4,812,3
+715260558,0.8207,2,224.09,115.11,28.9,Retention offer,Average ticket size ($) = $96; Revolving balance ($) = $0; Spend change Q4 vs Q1 = 0.97,Blue,80,0.633,2,2,0,3
+714779733,0.4573,2,494.57,223.88,28.85,Retention offer,"Transactions, last 12m = 33; Spend, last 12m ($) = $2,237; Transaction count change Q4 vs Q1 = 0.43",Blue,33,0.435,1,4,1586,3
+720476733,0.8391,2,213.65,110.91,28.15,Retention offer,"Spend, last 12m ($) = $1,002; Transactions, last 12m = 22; Products held with bank = 2",Blue,22,0.571,1,2,799,2
+715038033,0.5026,2,432.02,198.72,27.74,Retention offer,"Average ticket size ($) = $103; Spend, last 12m ($) = $8,216; Tenure (months) = 54",Blue,80,0.509,3,1,629,3
+714878508,0.9461,2,173.99,94.96,27.5,Retention offer,"Transactions, last 12m = 49; Spend, last 12m ($) = $2,051; Revolving balance ($) = $535",Blue,49,0.633,3,3,535,3
+719682183,0.3032,2,763.45,331.99,25.05,Retention offer,"Transactions, last 12m = 43; Revolving balance ($) = $2,517; Spend, last 12m ($) = $1,997",Blue,43,1.048,4,4,2517,3
+827111283,0.9809,1,151.69,86.0,23.97,Retention offer,"Transactions, last 12m = 28; Products held with bank = 2; Revolving balance ($) = $578",Blue,28,0.474,2,2,578,2
+715762083,0.3455,2,637.82,281.48,23.19,Retention offer,"Transactions, last 12m = 45; Spend, last 12m ($) = $2,525; Transaction count change Q4 vs Q1 = 0.50",Silver,45,0.5,3,2,2030,6
+712494108,0.3637,2,590.78,262.56,22.2,Retention offer,"Spend change Q4 vs Q1 = 0.44; Transactions, last 12m = 52; Spend, last 12m ($) = $1,872",Silver,52,0.486,3,4,1954,3
+714133158,0.5159,2,370.24,173.88,20.36,Retention offer,"Transactions, last 12m = 31; Products held with bank = 2; Spend, last 12m ($) = $1,152",Blue,31,0.824,3,3,1305,2
+710670633,0.3755,2,548.21,245.44,19.9,Retention offer,"Transactions, last 12m = 33; Spend, last 12m ($) = $2,131; Average ticket size ($) = $65",Blue,33,0.571,3,3,1779,6
+714211533,0.272,2,780.8,338.97,18.24,Retention offer,"Spend, last 12m ($) = $2,670; Transactions, last 12m = 50; Revolving balance ($) = $2,491",Blue,50,0.667,3,2,2491,4
+713750583,0.5155,2,355.25,167.85,17.98,Retention offer,"Transactions, last 12m = 30; Spend, last 12m ($) = $2,190; Average ticket size ($) = $73",Blue,30,0.667,2,4,1125,4
+710808108,0.2733,2,773.15,335.9,17.97,Retention offer,"Transactions, last 12m = 54; Spend, last 12m ($) = $2,257; Revolving balance ($) = $2,517",Blue,54,0.8,3,2,2517,3
+714054408,0.2681,2,790.12,342.72,17.93,Retention offer,"Average ticket size ($) = $105; Spend, last 12m ($) = $8,272; Spend change Q4 vs Q1 = 0.88",Blue,79,0.837,2,3,1822,1
+711668283,0.2908,2,711.6,311.14,17.25,Retention offer,"Transactions, last 12m = 35; Transaction count change Q4 vs Q1 = 0.21; Revolving balance ($) = $2,404",Blue,35,0.207,6,3,2404,5
+820596183,0.2813,2,738.76,322.06,17.19,Retention offer,"Transactions, last 12m = 48; Spend, last 12m ($) = $2,311; Products held with bank = 2",Blue,48,0.714,3,0,2395,2
+710829108,0.5924,2,269.04,133.18,13.55,Retention offer,"Spend, last 12m ($) = $999; Transactions, last 12m = 28; Spend change Q4 vs Q1 = 0.35",Blue,28,0.556,2,3,985,4
+715102308,0.4387,2,402.66,186.91,13.35,Retention offer,"Transactions, last 12m = 47; Spend, last 12m ($) = $2,245; Spend change Q4 vs Q1 = 0.31",Blue,47,0.679,1,2,1277,5
+772148058,0.5884,2,267.1,132.4,12.75,Retention offer,"Spend, last 12m ($) = $2,755; Transactions, last 12m = 53; Credit limit = $2,210",Blue,53,0.559,6,3,759,6
+711173883,0.5969,2,261.47,130.14,12.71,Retention offer,"Spend, last 12m ($) = $2,516; Transactions, last 12m = 54; Transaction count change Q4 vs Q1 = 0.39",Blue,54,0.385,2,2,770,3
+720446508,0.4774,2,347.3,164.66,11.45,Retention offer,"Spend, last 12m ($) = $2,681; Transactions, last 12m = 57; Credit limit = $1,721",Blue,57,0.727,3,2,1037,5
+710092683,0.4014,2,430.41,198.08,10.88,Retention offer,"Transactions, last 12m = 47; Products held with bank = 2; Transactions per product held = 23.50",Blue,47,0.741,3,2,1421,2
+713208033,0.2935,2,630.13,278.38,10.75,Retention offer,"Average ticket size ($) = $120; Transactions, last 12m = 64; Spend, last 12m ($) = $7,679",Blue,64,0.684,3,0,1360,2
+718086783,0.9246,2,114.57,71.07,9.14,Retention offer,"Transactions, last 12m = 56; Average ticket size ($) = $85; Products held with bank = 2",Blue,56,0.867,2,1,0,2
+716944983,0.2432,2,750.81,326.91,8.29,Retention offer,"Transactions, last 12m = 27; Revolving balance ($) = $2,517; Spend change Q4 vs Q1 = 0.42",Blue,27,0.5,3,4,2517,4
+710905908,0.3931,2,414.52,191.68,7.64,Retention offer,"Transactions, last 12m = 30; Transaction count change Q4 vs Q1 = 0.50; Spend, last 12m ($) = $1,939",Blue,30,0.5,3,3,1355,4
+771075258,0.3727,2,440.82,202.26,7.34,Retention offer,"Transactions, last 12m = 42; Products held with bank = 2; Transaction count change Q4 vs Q1 = 0.35",Silver,42,0.355,3,2,1527,2
+757266933,0.4916,2,305.75,147.94,7.3,Retention offer,"Transactions, last 12m = 46; Spend, last 12m ($) = $2,431; Transaction count change Q4 vs Q1 = 0.48",Blue,46,0.484,1,4,929,4
+827055333,0.4689,2,323.95,155.26,6.98,Retention offer,"Transactions, last 12m = 37; Spend, last 12m ($) = $2,015; Contacts with bank (last 12m) = 5",Blue,37,0.682,3,5,1042,5
+771756333,0.3081,2,553.55,247.59,6.94,Retention offer,"Transactions, last 12m = 37; Spend, last 12m ($) = $2,154; Transaction count change Q4 vs Q1 = 0.54",Blue,37,0.542,3,3,1794,5
+717105258,0.3965,2,403.85,187.4,6.92,Retention offer,"Transactions, last 12m = 32; Spend, last 12m ($) = $2,181; Average ticket size ($) = $68",Blue,32,0.6,3,3,1289,3
+778627983,0.4513,2,338.09,160.95,6.58,Retention offer,"Spend change Q4 vs Q1 = 0.33; Transactions, last 12m = 49; Transaction count change Q4 vs Q1 = 0.40",Blue,49,0.4,1,3,1140,3
+754897008,0.3887,2,410.19,189.94,6.44,Retention offer,"Transactions, last 12m = 26; Products held with bank = 2; Transaction count change Q4 vs Q1 = 0.37",Blue,26,0.368,3,2,1418,2
+710353233,0.373,2,427.84,197.04,5.93,Retention offer,"Transactions, last 12m = 47; Average ticket size ($) = $91; Inactive months (last 12) = 3",Blue,47,0.621,3,2,1106,4
+720572508,0.2871,2,589.96,262.23,5.86,Retention offer,"Transactions, last 12m = 23; Spend, last 12m ($) = $1,042; Products held with bank = 2",Blue,23,0.917,3,3,2055,2
+778456983,0.415,2,365.43,171.94,5.02,Retention offer,"Spend change Q4 vs Q1 = 0.40; Transactions, last 12m = 49; Transaction count change Q4 vs Q1 = 0.36",Blue,49,0.361,3,3,1205,5
+779749908,0.2768,2,603.24,267.57,4.77,Retention offer,"Transactions, last 12m = 32; Products held with bank = 2; Transaction count change Q4 vs Q1 = 0.46",Gold,32,0.455,2,3,2061,2
+714752208,0.283,2,566.68,252.87,3.02,Retention offer,"Spend, last 12m ($) = $978; Transactions, last 12m = 16; Credit utilization = 0.83",Blue,16,0.778,1,2,1985,5
+712879158,0.1925,2,881.63,379.52,2.66,Retention offer,"Average ticket size ($) = $110; Spend, last 12m ($) = $7,693; Products held with bank = 2",Gold,70,0.628,2,3,2201,2
+710194683,0.234,2,698.54,305.9,2.22,Retention offer,"Transactions, last 12m = 39; Spend, last 12m ($) = $2,313; Average ticket size ($) = $59",Blue,39,0.857,1,4,2260,3
+717212958,0.2135,2,776.13,337.1,2.18,Retention offer,"Transactions, last 12m = 57; Revolving balance ($) = $2,415; Spend change Q4 vs Q1 = 0.49",Blue,57,0.583,3,3,2415,6
+714121083,0.2717,2,580.26,258.33,1.81,Retention offer,Spend change Q4 vs Q1 = 1.01; Average ticket size ($) = $76; Transaction count change Q4 vs Q1 = 0.45,Blue,68,0.447,2,2,1508,5
+712672083,0.6024,2,196.11,103.86,1.53,Retention offer,"Spend, last 12m ($) = $948; Transactions, last 12m = 24; Credit limit = $1,438",Blue,24,0.714,3,2,747,3
+714791208,0.2586,2,607.45,269.26,1.17,Retention offer,"Transactions, last 12m = 24; Transaction count change Q4 vs Q1 = 0.26; Inactive months (last 12) = 5",Blue,24,0.263,5,3,2114,6
+708714108,0.2128,2,759.61,330.45,0.95,Retention offer,"Transactions, last 12m = 49; Revolving balance ($) = $2,517; Spend, last 12m ($) = $1,894",Silver,49,0.633,2,3,2517,5

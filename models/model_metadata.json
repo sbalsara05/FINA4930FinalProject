@@ -1,0 +1,127 @@
+{
+  "champion": "lightgbm",
+  "champion_label": "LightGBM",
+  "explainer_model": "lightgbm",
+  "best_params": {
+    "colsample_bytree": 0.6110539052353652,
+    "learning_rate": 0.014320178727094466,
+    "min_child_samples": 48,
+    "n_estimators": 863,
+    "num_leaves": 22,
+    "reg_lambda": 0.00471155395312119,
+    "subsample": 0.687505687829228
+  },
+  "decision_threshold_f1": 0.43966176601671664,
+  "features": [
+    "Customer_Age",
+    "Gender",
+    "Dependent_count",
+    "Education_Level",
+    "Marital_Status",
+    "Income_Category",
+    "Card_Category",
+    "Months_on_book",
+    "Total_Relationship_Count",
+    "Credit_Limit",
+    "Months_Inactive_12_mon",
+    "Contacts_Count_12_mon",
+    "Total_Trans_Amt",
+    "Total_Trans_Ct",
+    "Total_Amt_Chng_Q4_Q1",
+    "Total_Ct_Chng_Q4_Q1",
+    "Total_Revolving_Bal",
+    "Avg_Utilization_Ratio"
+  ],
+  "trained_on_rows": 10127,
+  "assumptions": {
+    "net_interchange_rate": 0.015,
+    "net_interest_margin": 0.12,
+    "annual_servicing_cost": 25.0,
+    "horizon_years": 3,
+    "discount_rate": 0.1,
+    "incentive_cost": 50.0,
+    "contact_cost": 5.0,
+    "save_rate": 0.3,
+    "non_churner_uptake": 1.0,
+    "annuity_factor": 2.4869
+  },
+  "test_metrics": {
+    "pr_auc": 0.9698574669622892,
+    "roc_auc": 0.9935657757879981,
+    "brier": 0.02210461898664566,
+    "log_loss": 0.07647988244561792,
+    "threshold": 0.43966176601671664,
+    "precision": 0.9413680781758957,
+    "recall": 0.8892307692307693,
+    "f1": 0.9145569620253164,
+    "flagged_share": 0.15153010858835142,
+    "capture_top10": 0.6184615384615385,
+    "capture_top20": 0.9661538461538461,
+    "lift_top10": 6.184615384615385,
+    "pr_auc_ci_low": 0.9556600168387123,
+    "pr_auc_ci_high": 0.9811315616346495,
+    "roc_auc_ci_low": 0.9907498858879022,
+    "roc_auc_ci_high": 0.99591906022261
+  },
+  "cv_pr_auc": [
+    0.973863030596044,
+    0.0063433097666944025
+  ],
+  "book_oof_pr_auc": 0.9734207999508376,
+  "book_oof_roc_auc": 0.9940719476481434,
+  "retention_campaign_test": {
+    "is_model": "True",
+    "customers_targeted": 182.0,
+    "share_targeted": 0.08983218163869694,
+    "churners_reached": 165.0,
+    "churner_coverage": 0.5076923076923077,
+    "precision": 0.9065934065934066,
+    "spend": 4235.0,
+    "net_value": 18307.827118707733,
+    "net_value_per_10k_customers": 90364.39841415465
+  },
+  "all_best_params": {
+    "logistic_regression": {
+      "alpha": 0.0689448195258727,
+      "class_weight": null,
+      "l1_ratio": 1.0
+    },
+    "svm_rbf": {
+      "C": 83.41930294140772,
+      "class_weight": null,
+      "gamma": 0.013481575603601416
+    },
+    "random_forest": {
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "max_depth": null,
+      "class_weight": "balanced_subsample"
+    },
+    "lightgbm": {
+      "colsample_bytree": 0.6110539052353652,
+      "learning_rate": 0.014320178727094466,
+      "min_child_samples": 48,
+      "n_estimators": 863,
+      "num_leaves": 22,
+      "reg_lambda": 0.00471155395312119,
+      "subsample": 0.687505687829228
+    },
+    "xgboost": {
+      "colsample_bytree": 0.569746930326021,
+      "gamma": 0.29214464853521815,
+      "learning_rate": 0.029967309097101588,
+      "max_depth": 8,
+      "min_child_weight": 0.6559212385459777,
+      "n_estimators": 1157,
+      "reg_lambda": 0.039721107273819126,
+      "subsample": 0.8056937753654446
+    }
+  },
+  "library_versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.10.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  },
+  "quick_mode": false
+}
