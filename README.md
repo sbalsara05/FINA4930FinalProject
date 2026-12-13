@@ -6,6 +6,7 @@
 
 | | |
 |---|---|
+| **Team** | Class Project Group 4: Anushka Kalidindi, Keya Bhatnagar, Samuel Grand, Sohum Balsara |
 | **Stakeholder** | VP of Customer Retention, card division |
 | **Data** | [Credit Card Customers ("BankChurners"), Kaggle](https://www.kaggle.com/datasets/sakshigoyal7/credit-card-customers): 10,127 cardholders, 16.1% closed their account |
 | **Champion model** | LightGBM (gradient-boosted trees), selected from 6 tuned candidates |
