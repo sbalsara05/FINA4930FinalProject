@@ -1,6 +1,8 @@
 """Score new cardholders with the saved model and produce a retention action list.
 
-Input: a CSV with the BankChurners feature columns (Attrition_Flag optional).
+Input: a CSV with the model's input columns (config.RAW_FEATURES; Attrition_Flag
+optional). Age, gender, marital status and the other excluded columns are not
+needed, and are ignored if present.
 Output: one row per customer with churn probability, lifetime value, expected
 value of a retention offer, recommended action and the top risk drivers.
 

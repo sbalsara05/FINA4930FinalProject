@@ -3,35 +3,42 @@
   "champion_label": "LightGBM",
   "explainer_model": "lightgbm",
   "best_params": {
-    "colsample_bytree": 0.6110539052353652,
-    "learning_rate": 0.014320178727094466,
-    "min_child_samples": 48,
-    "n_estimators": 863,
-    "num_leaves": 22,
-    "reg_lambda": 0.00471155395312119,
-    "subsample": 0.687505687829228
+    "colsample_bytree": 0.5165253664502742,
+    "learning_rate": 0.028115644561728076,
+    "min_child_samples": 5,
+    "n_estimators": 602,
+    "num_leaves": 9,
+    "reg_lambda": 0.1329653047440656,
+    "subsample": 0.7791132658292367
   },
-  "decision_threshold_f1": 0.43966176601671664,
+  "decision_threshold_f1": 0.3940237291011296,
   "features": [
-    "Customer_Age",
-    "Gender",
-    "Dependent_count",
-    "Education_Level",
-    "Marital_Status",
-    "Income_Category",
     "Card_Category",
-    "Months_on_book",
     "Total_Relationship_Count",
-    "Credit_Limit",
     "Months_Inactive_12_mon",
     "Contacts_Count_12_mon",
     "Total_Trans_Amt",
     "Total_Trans_Ct",
     "Total_Amt_Chng_Q4_Q1",
     "Total_Ct_Chng_Q4_Q1",
-    "Total_Revolving_Bal",
-    "Avg_Utilization_Ratio"
+    "Total_Revolving_Bal"
   ],
+  "excluded_features": {
+    "Customer_Age": "Prohibited basis under ECOA (age)",
+    "Gender": "Prohibited basis under ECOA (sex)",
+    "Marital_Status": "Prohibited basis under ECOA (marital status)",
+    "Dependent_count": "Family status; Reg B bars assumptions about children, proxy for sex and marital status",
+    "Education_Level": "Not a business-relationship signal; regulators treat it as a proxy for race and national origin",
+    "Income_Category": "Gender proxy in this file: no woman is recorded above $60K",
+    "Credit_Limit": "Gender and income proxy (women's median limit is about a third of men's)",
+    "Avg_Utilization_Ratio": "Revolving balance / credit limit, so it rebuilds the credit-limit proxy",
+    "Months_on_book": "Age proxy (correlation 0.79 with customer age)"
+  },
+  "fairness_audit": {
+    "min_recall_ratio": 0.8965434397429353,
+    "min_offer_rate_ratio": 0.6762406015037594,
+    "min_churner_offer_rate_ratio": 0.7616385334910224
+  },
   "trained_on_rows": 10127,
   "assumptions": {
     "net_interchange_rate": 0.015,
@@ -46,50 +53,50 @@
     "annuity_factor": 2.4869
   },
   "test_metrics": {
-    "pr_auc": 0.9698574669622892,
-    "roc_auc": 0.9935657757879981,
-    "brier": 0.02210461898664566,
-    "log_loss": 0.07647988244561792,
-    "threshold": 0.43966176601671664,
-    "precision": 0.9413680781758957,
-    "recall": 0.8892307692307693,
-    "f1": 0.9145569620253164,
-    "flagged_share": 0.15153010858835142,
-    "capture_top10": 0.6184615384615385,
-    "capture_top20": 0.9661538461538461,
-    "lift_top10": 6.184615384615385,
-    "pr_auc_ci_low": 0.9556600168387123,
-    "pr_auc_ci_high": 0.9811315616346495,
-    "roc_auc_ci_low": 0.9907498858879022,
-    "roc_auc_ci_high": 0.99591906022261
+    "pr_auc": 0.9506889803104704,
+    "roc_auc": 0.9895988784877674,
+    "brier": 0.028038454654757513,
+    "log_loss": 0.09634268631673457,
+    "threshold": 0.3940237291011296,
+    "precision": 0.8823529411764706,
+    "recall": 0.8769230769230769,
+    "f1": 0.8796296296296297,
+    "flagged_share": 0.1594274432379072,
+    "capture_top10": 0.6092307692307692,
+    "capture_top20": 0.9415384615384615,
+    "lift_top10": 6.092307692307692,
+    "pr_auc_ci_low": 0.9307311845499028,
+    "pr_auc_ci_high": 0.9669532257824389,
+    "roc_auc_ci_low": 0.9856650709833378,
+    "roc_auc_ci_high": 0.9927558586853968
   },
   "cv_pr_auc": [
-    0.973863030596044,
-    0.0063433097666944025
+    0.9605355110436852,
+    0.007309397555960042
   ],
-  "book_oof_pr_auc": 0.9734207999508376,
-  "book_oof_roc_auc": 0.9940719476481434,
+  "book_oof_pr_auc": 0.957928766027149,
+  "book_oof_roc_auc": 0.9911118984778914,
   "retention_campaign_test": {
     "is_model": "True",
-    "customers_targeted": 182.0,
-    "share_targeted": 0.08983218163869694,
-    "churners_reached": 165.0,
-    "churner_coverage": 0.5076923076923077,
-    "precision": 0.9065934065934066,
-    "spend": 4235.0,
-    "net_value": 18307.827118707733,
-    "net_value_per_10k_customers": 90364.39841415465
+    "customers_targeted": 193.0,
+    "share_targeted": 0.09526159921026653,
+    "churners_reached": 162.0,
+    "churner_coverage": 0.49846153846153846,
+    "precision": 0.8393782383419689,
+    "spend": 4945.0,
+    "net_value": 17136.194027047328,
+    "net_value_per_10k_customers": 84581.41178206973
   },
   "all_best_params": {
     "logistic_regression": {
-      "alpha": 0.0689448195258727,
+      "alpha": 0.00010847546640130752,
       "class_weight": null,
-      "l1_ratio": 1.0
+      "l1_ratio": 0.0
     },
     "svm_rbf": {
-      "C": 83.41930294140772,
-      "class_weight": null,
-      "gamma": 0.013481575603601416
+      "C": 58.293845429947346,
+      "class_weight": "balanced",
+      "gamma": 0.02588563920257926
     },
     "random_forest": {
       "min_samples_leaf": 1,
@@ -98,23 +105,23 @@
       "class_weight": "balanced_subsample"
     },
     "lightgbm": {
-      "colsample_bytree": 0.6110539052353652,
-      "learning_rate": 0.014320178727094466,
-      "min_child_samples": 48,
-      "n_estimators": 863,
-      "num_leaves": 22,
-      "reg_lambda": 0.00471155395312119,
-      "subsample": 0.687505687829228
+      "colsample_bytree": 0.5165253664502742,
+      "learning_rate": 0.028115644561728076,
+      "min_child_samples": 5,
+      "n_estimators": 602,
+      "num_leaves": 9,
+      "reg_lambda": 0.1329653047440656,
+      "subsample": 0.7791132658292367
     },
     "xgboost": {
-      "colsample_bytree": 0.569746930326021,
-      "gamma": 0.29214464853521815,
-      "learning_rate": 0.029967309097101588,
-      "max_depth": 8,
-      "min_child_weight": 0.6559212385459777,
-      "n_estimators": 1157,
-      "reg_lambda": 0.039721107273819126,
-      "subsample": 0.8056937753654446
+      "colsample_bytree": 0.5171942605576092,
+      "gamma": 0.9093204020787821,
+      "learning_rate": 0.02171103454376615,
+      "max_depth": 6,
+      "min_child_weight": 1.272083045469184,
+      "n_estimators": 589,
+      "reg_lambda": 0.0420557118700721,
+      "subsample": 0.8270801311279966
     }
   },
   "library_versions": {

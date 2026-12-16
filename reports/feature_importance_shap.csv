@@ -1,22 +1,13 @@
 feature,label,mean_abs_shap
-Total_Trans_Ct,"Transactions, last 12m",1.6431
-Total_Trans_Amt,"Spend, last 12m ($)",1.0733
-Total_Revolving_Bal,Revolving balance ($),0.745
-Avg_Trans_Value,Average ticket size ($),0.6635
-Total_Ct_Chng_Q4_Q1,Transaction count change Q4 vs Q1,0.4802
-Total_Amt_Chng_Q4_Q1,Spend change Q4 vs Q1,0.4154
-Months_Inactive_12_mon,Inactive months (last 12),0.3605
-Total_Relationship_Count,Products held with bank,0.304
-Contacts_Count_12_mon,Contacts with bank (last 12m),0.2329
-Avg_Utilization_Ratio,Credit utilization,0.2109
-Customer_Age,Customer age,0.1729
-Trans_Ct_per_Product,Transactions per product held,0.1665
-Credit_Limit,Credit limit,0.1392
-Marital_Status,Marital status,0.1171
-Months_on_book,Tenure (months),0.1026
-Gender,Gender,0.0797
-Income_Category,Income band,0.0491
-Dependent_count,Dependents,0.0481
-Education_Level,Education,0.0408
-Zero_Revolving_Bal,Carries no revolving balance,0.0137
-Card_Category,Card tier,0.0034
+Total_Trans_Ct,"Transactions, last 12m",1.7263
+Total_Trans_Amt,"Spend, last 12m ($)",1.0011
+Total_Revolving_Bal,Revolving balance ($),0.8488
+Avg_Trans_Value,Average ticket size ($),0.6365
+Total_Amt_Chng_Q4_Q1,Spend change Q4 vs Q1,0.4365
+Total_Ct_Chng_Q4_Q1,Transaction count change Q4 vs Q1,0.3819
+Months_Inactive_12_mon,Inactive months (last 12),0.3505
+Total_Relationship_Count,Products held with bank,0.3142
+Contacts_Count_12_mon,Contacts with bank (last 12m),0.2362
+Trans_Ct_per_Product,Transactions per product held,0.1594
+Zero_Revolving_Bal,Carries no revolving balance,0.0574
+Card_Category,Card tier,0.0058

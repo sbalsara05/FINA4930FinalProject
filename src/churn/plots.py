@@ -337,7 +337,7 @@ def ablation_chart(abl: pd.DataFrame, path: Path) -> Path:
     ax.set_xlim(0, 1.1)
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("Cross-validated PR-AUC (random = 0.16)")
-    ax.set_title("Who the customer is barely predicts churn; how they use the card does")
+    ax.set_title("Spending and transaction behaviour carry almost all the signal")
     return _save(fig, path)
 
 
@@ -400,4 +400,77 @@ def risk_value_map(scored: pd.DataFrame, path: Path, breakeven: tuple[np.ndarray
     ax.set_title("Who gets a retention offer: high risk AND enough value to justify the spend")
     handles, labels = ax.get_legend_handles_labels()
     ax.legend(handles[::-1], labels[::-1], loc="upper right", markerscale=1.8)
+    return _save(fig, path)
+
+
+# ------------------------------------------------------------------ fair lending
+
+def fairness_tradeoff_chart(t: pd.DataFrame, path: Path) -> Path:
+    """Small multiples: churn accuracy vs how well the inputs reconstruct each protected attribute."""
+    proxy_cols = [c for c in t.columns if c.startswith("proxy_auc_")]
+    ys = np.arange(len(t))[::-1]
+    fig, axes = plt.subplots(1, 1 + len(proxy_cols), figsize=(13.5, 0.62 * len(t) + 2.0), sharey=True,
+                             gridspec_kw={"width_ratios": [1.25] + [1] * len(proxy_cols)})
+    ax = axes[0]
+    ax.errorbar(t["cv_pr_auc_mean"], ys, xerr=t["cv_pr_auc_std"], fmt="o", color=BLUE, ms=8,
+                mec="white", mew=1.5, elinewidth=2, capsize=0, zorder=3)
+    for yv, v in zip(ys, t["cv_pr_auc_mean"]):
+        ax.annotate(f"{v:.3f}", (v, yv), xytext=(0, 9), textcoords="offset points", ha="center",
+                    fontsize=8.5, color=INK)
+    ax.set_xlim(0.90, 1.0)
+    ax.set_title("Churn accuracy (PR-AUC)")
+    ax.set_xlabel("Cross-validated, training set")
+    ax.set_yticks(ys, t["feature_set"])
+    ax.get_yticklabels()[-1].set_fontweight("bold")
+    for ax, col in zip(axes[1:], proxy_cols):
+        ax.plot(t[col], ys, "o", color=BLUE, ms=8, mec="white", mew=1.5, zorder=3)
+        for yv, v in zip(ys, t[col]):
+            ax.annotate(f"{v:.2f}", (v, yv), xytext=(0, 9), textcoords="offset points", ha="center",
+                        fontsize=8.5, color=INK)
+        ax.axvline(0.5, color=INK2, lw=1.5, ls=(0, (6, 4)), zorder=2)
+        ax.annotate("coin flip", xy=(0.5, 0), xycoords=("data", "axes fraction"), xytext=(4, 3),
+                    textcoords="offset points", ha="left", va="bottom", fontsize=8, color=INK2)
+        ax.set_xlim(0.45, 1.05)
+        ax.set_title(f"Inputs reveal: {col.replace('proxy_auc_', '')}")
+        ax.set_xlabel("ROC-AUC (0.5 = no information)")
+    for ax in axes:
+        ax.grid(axis="y", visible=False)
+        ax.set_ylim(ys.min() - 0.6, ys.max() + 0.6)
+    fig.suptitle("Removing protected attributes and their proxies costs little accuracy",
+                 x=0.01, ha="left", fontsize=13, fontweight="bold", color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    return _save(fig, path)
+
+
+def group_audit_chart(audit: pd.DataFrame, overall_recall: float, path: Path, title: str) -> Path:
+    """Share of each group's churners the model flags (equal opportunity), one panel per attribute."""
+    attrs = list(dict.fromkeys(audit["attribute"]))
+    sizes = [int((audit["attribute"] == a).sum()) for a in attrs]
+    fig, axes = plt.subplots(len(attrs), 1, figsize=(9, 0.48 * sum(sizes) + 1.15 * len(attrs) + 0.6),
+                             sharex=True, gridspec_kw={"height_ratios": sizes})
+    for i, (ax, a) in enumerate(zip(np.atleast_1d(axes), attrs)):
+        d = audit[audit["attribute"] == a].iloc[::-1]
+        ys = np.arange(len(d))
+        err = np.vstack([d["recall"] - d["recall_ci_low"], d["recall_ci_high"] - d["recall"]])
+        ax.barh(ys, d["recall"], height=0.6, color=BLUE, xerr=err,
+                error_kw={"ecolor": INK2, "elinewidth": 1.2}, zorder=2)
+        for yv, (r, lo, hi) in enumerate(zip(d["recall"], d["recall_ci_low"], d["recall_ci_high"])):
+            ax.annotate(f"{r:.0%}  ({lo:.0%}-{hi:.0%})", xy=(1, yv), xycoords=("axes fraction", "data"),
+                        xytext=(8, 0), textcoords="offset points", va="center", fontsize=8.5, color=INK)
+        ax.set_yticks(ys, [f"{g}  ({n:,} churners)" for g, n in zip(d["group"], d["churners"])], fontsize=8.5)
+        ax.axvline(overall_recall, color=INK2, lw=1.5, ls=(0, (6, 4)), zorder=3)
+        if i == 0:
+            ax.annotate(f"All customers {overall_recall:.0%}", xy=(overall_recall, 1),
+                        xycoords=("data", "axes fraction"), xytext=(-4, 3), textcoords="offset points",
+                        ha="right", va="bottom", fontsize=8, color=INK2)
+            ax.annotate("Flagged  (95% CI)", xy=(1, 1), xycoords="axes fraction", xytext=(8, 3),
+                        textcoords="offset points", ha="left", va="bottom", fontsize=8, color=INK2)
+        ax.set_xlim(0, 1.0)
+        ax.set_ylim(-0.6, len(d) - 0.4)
+        ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+        ax.grid(axis="y", visible=False)
+        ax.set_title(a, pad=4 if i else 16)
+    np.atleast_1d(axes)[-1].set_xlabel("Share of each group's churners the model flags (whisker = 95% CI)")
+    fig.suptitle(title, x=0.01, ha="left", fontsize=13, fontweight="bold", color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
     return _save(fig, path)

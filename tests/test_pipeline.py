@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from churn import config, data, economics, features
+from churn import config, data, economics, fairness, features
 from churn.models import model_specs, select_champion
 
 
@@ -17,6 +17,43 @@ def test_leakage_and_redundant_columns_removed(dataset):
     assert "Avg_Open_To_Buy" not in X.columns
     assert config.RAW_TARGET_COL not in X.columns
     assert list(X.columns) == config.RAW_FEATURES
+
+
+def test_model_inputs_exclude_protected_attributes_and_proxies(dataset):
+    X, _ = dataset
+    assert set(config.PROTECTED_ATTRIBUTES) <= set(config.EXCLUDED_FEATURES)
+    assert not set(config.RAW_FEATURES) & set(config.EXCLUDED_FEATURES)
+    assert not set(X.columns) & set(config.EXCLUDED_FEATURES)
+    assert set(config.RAW_FEATURES) | set(config.EXCLUDED_FEATURES) == set(config.CANDIDATE_FEATURES)
+
+
+def test_fitted_model_ignores_excluded_columns(dataset):
+    """Even if a caller passes the excluded columns, the pipeline drops them."""
+    X, y = dataset
+    attrs = data.load_audit_attributes()
+    X_extra = X.join(attrs).iloc[:800]
+    spec = next(s for s in model_specs() if s.name == "lightgbm")
+    model = spec.pipeline().fit(X_extra, y.iloc[:800])
+    used = set(model[:-1].get_feature_names_out())
+    assert not {features.original_feature_of(f) for f in used} & set(config.EXCLUDED_FEATURES)
+    scrambled = X_extra.copy()
+    rng = np.random.default_rng(0)
+    for c in config.EXCLUDED_FEATURES:
+        scrambled[c] = rng.permutation(scrambled[c].to_numpy())
+    assert np.array_equal(model.predict_proba(X_extra)[:, 1], model.predict_proba(scrambled)[:, 1])
+
+
+def test_group_outcomes_recall_and_ratios():
+    groups = pd.DataFrame({"Gender": ["Female"] * 4 + ["Male"] * 4})
+    y = pd.Series([1, 1, 0, 0, 1, 1, 0, 0])
+    p = pd.Series([0.9, 0.8, 0.1, 0.2, 0.9, 0.1, 0.1, 0.1])
+    offered = p > 0.5
+    out = fairness.group_outcomes(groups, y, p, 0.5, offered).set_index("group")
+    assert out.loc["Female", "recall"] == 1.0
+    assert out.loc["Male", "recall"] == 0.5
+    assert out.loc["Male", "recall_ratio"] == 0.5
+    assert out.loc["Male", "offer_rate_ratio"] == 0.5
+    assert 0 < out.loc["Male", "recall_p_value"] <= 1
 
 
 def test_target_definition(dataset):

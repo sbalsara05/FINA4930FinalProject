@@ -51,9 +51,19 @@ def clean(df: pd.DataFrame, require_target: bool = True) -> pd.DataFrame:
 
 
 def load_dataset(path: str | Path = config.DATA_PATH) -> tuple[pd.DataFrame, pd.Series]:
-    """Return features X (raw columns, indexed by CLIENTNUM) and target y."""
+    """Return the model's input features X (indexed by CLIENTNUM) and target y.
+
+    X holds only ``config.RAW_FEATURES``: protected attributes and their proxies
+    are not in it, so no model can be trained on them by accident.
+    """
     df = clean(load_raw(path))
     return df[config.RAW_FEATURES], df[config.TARGET_COL]
+
+
+def load_audit_attributes(path: str | Path = config.DATA_PATH) -> pd.DataFrame:
+    """The columns excluded from the model, for fairness auditing only."""
+    df = clean(load_raw(path))
+    return df[list(config.EXCLUDED_FEATURES)]
 
 
 def split(

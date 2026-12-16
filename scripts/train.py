@@ -1,5 +1,9 @@
 """End-to-end pipeline: EDA -> tuning -> model selection -> evaluation -> explainability
--> retention economics -> scored customer list -> saved deployment model.
+-> fair-lending audit -> retention economics -> scored customer list -> saved model.
+
+The model sees only card-usage and relationship features (config.RAW_FEATURES).
+Protected attributes (age, sex, marital status) and their proxies are loaded
+separately and used only to audit outcomes by group.
 
 Writes result tables to reports/, charts to graphs/ and the model to models/.
 
@@ -28,7 +32,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score  # noqa: E402
 from sklearn.model_selection import RandomizedSearchCV, StratifiedKFold  # noqa: E402
 from sklearn.pipeline import Pipeline  # noqa: E402
 
-from churn import config, data, economics, evaluation, explain, plots  # noqa: E402
+from churn import config, data, economics, evaluation, explain, fairness, plots  # noqa: E402
 from churn.features import add_engineered_features  # noqa: E402
 from churn.models import ModelSpec, build_stacking, calibrated, model_specs, select_champion  # noqa: E402
 
@@ -72,7 +76,9 @@ def main(quick: bool = False) -> None:
 
     # ------------------------------------------------------------------ data + EDA
     X, y = data.load_dataset()
-    log(f"Loaded {data.summarize(X, y)}")
+    attrs = data.load_audit_attributes()  # audit only: never passed to a model
+    log(f"Loaded {data.summarize(X, y)}; model inputs: {', '.join(config.RAW_FEATURES)}")
+    log(f"Excluded from the model: {', '.join(config.EXCLUDED_FEATURES)}")
     plots.churn_rate_panels(X, y, fig / "01_churn_rate_by_behavior.png")
     plots.transaction_scatter(X, y, fig / "02_transactions_vs_spend.png")
     X_train, X_test, y_train, y_test = data.split(X, y)
@@ -179,6 +185,17 @@ def main(quick: bool = False) -> None:
     ablation.round(4).to_csv(config.REPORTS_DIR / "feature_group_ablation.csv", index=False)
     plots.ablation_chart(ablation, fig / "11_feature_group_ablation.png")
 
+    # ------------------------------------------------------------------ fair lending: proxies
+    log("Fair lending: accuracy cost of excluding protected attributes and proxies")
+    X_all = X.join(attrs)[config.CANDIDATE_FEATURES]
+    tradeoff = fairness.feature_set_tradeoff(
+        lambda c: abl_spec.pipeline(c).set_params(**abl_params),
+        X_all.loc[X_train.index], y_train, X_all, fairness.proxy_targets(attrs),
+    )
+    tradeoff.round(4).to_csv(config.REPORTS_DIR / "fairness_feature_tradeoff.csv", index=False)
+    plots.fairness_tradeoff_chart(tradeoff, fig / "15_fairness_feature_tradeoff.png")
+    print(tradeoff.round(3).to_string(index=False))
+
     # ------------------------------------------------------------------ economics (test set)
     log("Retention economics on the hold-out test set")
     val_test = economics.customer_value(X_test, A)
@@ -248,6 +265,18 @@ def main(quick: bool = False) -> None:
     log(f"Book OOF PR-AUC {average_precision_score(y, oof_all):.4f}, ROC-AUC {roc_auc_score(y, oof_all):.4f}")
     plots.calibration_chart(y, oof_all, fig / "06_calibration.png")
 
+    # ------------------------------------------------------------------ fair lending: outcomes
+    log("Fair lending: outcomes by protected group (out-of-fold scores, all customers)")
+    audit = fairness.group_outcomes(fairness.audit_groups(attrs), y, oof_all, thr,
+                                    scored["action"] == "Retention offer")
+    audit.round(4).to_csv(config.REPORTS_DIR / "fairness_group_audit.csv", index=False)
+    overall_recall = float((oof_all[y == 1] >= thr).mean())
+    plots.group_audit_chart(audit, overall_recall, fig / "16_fairness_group_audit.png",
+                            fairness.audit_headline(audit, overall_recall))
+    print(audit[["attribute", "group", "customers", "churners", "actual_churn_rate", "mean_predicted_churn",
+                 "recall", "precision", "offer_rate", "offer_rate_ratio", "churner_offer_rate"]]
+          .round(3).to_string(index=False))
+
     existing = scored[scored["churned"] == 0]
     target_list = existing[existing["action"] == "Retention offer"].sort_values("expected_offer_value", ascending=False)
     keep = ["churn_probability", "risk_decile", "clv", "annual_revenue", "expected_offer_value", "action",
@@ -275,6 +304,12 @@ def main(quick: bool = False) -> None:
         "best_params": best_params.get(champion, "stack of tuned models"),
         "decision_threshold_f1": thr,
         "features": config.RAW_FEATURES,
+        "excluded_features": config.EXCLUDED_FEATURES,
+        "fairness_audit": {
+            "min_recall_ratio": float(audit["recall_ratio"].min()),
+            "min_offer_rate_ratio": float(audit["offer_rate_ratio"].min()),
+            "min_churner_offer_rate_ratio": float(audit["churner_offer_rate_ratio"].min()),
+        },
         "trained_on_rows": int(len(X)),
         "assumptions": A.to_dict(),
         "test_metrics": {k.replace("test_", ""): float(v) for k, v in champ_row.items() if str(k).startswith("test_")},

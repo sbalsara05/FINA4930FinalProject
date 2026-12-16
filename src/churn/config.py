@@ -41,21 +41,51 @@ CATEGORICAL_COLS = [
     "Card_Category",
 ]
 
-# Feature groups used for the "which signals matter?" ablation study.
+# ---------------------------------------------------------------- fair lending
+# Retention offers (fee waivers, statement credits, APR cuts) are terms of credit,
+# so ECOA / Regulation B applies: a lender may not treat customers differently on
+# a prohibited basis in "any aspect of a credit transaction". The file records
+# three prohibited bases directly; they are never model inputs.
+PROTECTED_ATTRIBUTES: dict[str, str] = {
+    "Customer_Age": "age",
+    "Gender": "sex",
+    "Marital_Status": "marital status",
+}
+
+# Every column the model may NOT see, and why. They stay in the data only so
+# fairness.py can audit outcomes by group (that is allowed and expected; using
+# them to decide who gets an offer is not). The last three are proxies: they
+# predict a protected attribute far better than chance, and dropping them costs
+# under one point of PR-AUC (a "less discriminatory alternative"), see
+# reports/fairness_feature_tradeoff.csv.
+EXCLUDED_FEATURES: dict[str, str] = {
+    "Customer_Age": "Prohibited basis under ECOA (age)",
+    "Gender": "Prohibited basis under ECOA (sex)",
+    "Marital_Status": "Prohibited basis under ECOA (marital status)",
+    "Dependent_count": "Family status; Reg B bars assumptions about children, proxy for sex and marital status",
+    "Education_Level": "Not a business-relationship signal; regulators treat it as a proxy for race and national origin",
+    "Income_Category": "Gender proxy in this file: no woman is recorded above $60K",
+    "Credit_Limit": "Gender and income proxy (women's median limit is about a third of men's)",
+    "Avg_Utilization_Ratio": "Revolving balance / credit limit, so it rebuilds the credit-limit proxy",
+    "Months_on_book": "Age proxy (correlation 0.79 with customer age)",
+}
+
+# All feature columns in the Kaggle file, in file order (model inputs + excluded).
+CANDIDATE_FEATURES: list[str] = [
+    "Customer_Age", "Gender", "Dependent_count", "Education_Level", "Marital_Status",
+    "Income_Category", "Card_Category", "Months_on_book", "Total_Relationship_Count",
+    "Months_Inactive_12_mon", "Contacts_Count_12_mon", "Credit_Limit", "Total_Revolving_Bal",
+    "Total_Amt_Chng_Q4_Q1", "Total_Trans_Amt", "Total_Trans_Ct", "Total_Ct_Chng_Q4_Q1",
+    "Avg_Utilization_Ratio",
+]
+
+# Model inputs, grouped for the "which signals matter?" ablation study. Only how
+# the customer uses the card and their relationship with the bank: nothing about
+# who they are.
 FEATURE_GROUPS: dict[str, list[str]] = {
-    "Demographics": [
-        "Customer_Age",
-        "Gender",
-        "Dependent_count",
-        "Education_Level",
-        "Marital_Status",
-        "Income_Category",
-    ],
     "Account profile": [
         "Card_Category",
-        "Months_on_book",
         "Total_Relationship_Count",
-        "Credit_Limit",
     ],
     "Engagement": [
         "Months_Inactive_12_mon",
@@ -67,11 +97,13 @@ FEATURE_GROUPS: dict[str, list[str]] = {
         "Total_Amt_Chng_Q4_Q1",
         "Total_Ct_Chng_Q4_Q1",
         "Total_Revolving_Bal",
-        "Avg_Utilization_Ratio",
     ],
 }
 
+# The model's raw inputs (the name is kept for the rest of the code base).
 RAW_FEATURES: list[str] = [c for cols in FEATURE_GROUPS.values() for c in cols]
+assert not set(RAW_FEATURES) & set(EXCLUDED_FEATURES), "an excluded column is a model input"
+assert set(PROTECTED_ATTRIBUTES) <= set(EXCLUDED_FEATURES)
 
 # Features derived in features.py (inputs must all be in RAW_FEATURES).
 ENGINEERED_FEATURES = [
