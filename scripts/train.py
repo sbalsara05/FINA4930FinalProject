@@ -28,7 +28,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import sklearn  # noqa: E402
 from sklearn.base import clone  # noqa: E402
-from sklearn.metrics import average_precision_score, roc_auc_score  # noqa: E402
+from sklearn.metrics import average_precision_score, precision_score, recall_score, roc_auc_score  # noqa: E402
 from sklearn.model_selection import RandomizedSearchCV, StratifiedKFold  # noqa: E402
 from sklearn.pipeline import Pipeline  # noqa: E402
 
@@ -130,7 +130,7 @@ def main(quick: bool = False) -> None:
     champion = select_champion(comparison, COMPLEXITY_ORDER)
     comparison["champion"] = comparison["model"] == champion
     comparison.round(4).to_csv(config.REPORTS_DIR / "model_comparison.csv", index=False)
-    log(f"Champion (1-SE rule on CV PR-AUC): {labels[champion]}")
+    log(f"Champion (highest cross-validated PR-AUC): {labels[champion]}")
     print(comparison[["label", "cv_pr_auc_mean", "cv_pr_auc_std", "test_pr_auc", "test_roc_auc",
                       "test_f1", "test_recall", "test_precision", "test_brier"]].round(3).to_string(index=False))
 
@@ -169,18 +169,22 @@ def main(quick: bool = False) -> None:
     plots.coefficient_chart(coefs, fig / "10_logistic_coefficients.png")
 
     # ------------------------------------------------------------------ ablation
-    log("Ablation: which feature groups carry the signal?")
-    abl_spec = next(s for s in specs if s.name == "lightgbm")
-    abl_params = {f"clf__{k}": v for k, v in best_params["lightgbm"].items()}
+    # Same tuned tree model as the explanations (the champion when it is a single tree model).
+    log(f"Ablation: which feature groups carry the signal? ({labels[explainer_name]})")
+    abl_spec = next(s for s in specs if s.name == explainer_name)
+    abl_params = {f"clf__{k}": v for k, v in best_params[explainer_name].items()}
     abl_rows, cols = [], []
     for group, gcols in config.FEATURE_GROUPS.items():
         cols = cols + gcols
         pipe = abl_spec.pipeline(cols).set_params(**abl_params)
-        _, folds = evaluation.cross_validate_oof(pipe, X_train[cols], y_train)
+        oof_abl, folds = evaluation.cross_validate_oof(pipe, X_train[cols], y_train)
         name = group if len(abl_rows) == 0 else f"+ {group}"
+        flag = oof_abl >= thr
         abl_rows.append({"feature_set": name, "n_raw_features": len(cols),
                          "cv_pr_auc_mean": folds["pr_auc"].mean(), "cv_pr_auc_std": folds["pr_auc"].std(ddof=1),
-                         "cv_roc_auc_mean": folds["roc_auc"].mean()})
+                         "cv_roc_auc_mean": folds["roc_auc"].mean(),
+                         "oof_precision_at_cutoff": precision_score(y_train, flag, zero_division=0),
+                         "oof_recall_at_cutoff": recall_score(y_train, flag, zero_division=0)})
     ablation = pd.DataFrame(abl_rows)
     ablation.round(4).to_csv(config.REPORTS_DIR / "feature_group_ablation.csv", index=False)
     plots.ablation_chart(ablation, fig / "11_feature_group_ablation.png")
@@ -214,6 +218,7 @@ def main(quick: bool = False) -> None:
         "Rule: transactions down 40%+": (X_test["Total_Ct_Chng_Q4_Q1"].to_numpy() < 0.6, False),
         "Model: top 10% risk": (top10, True),
         "Model: top 20% risk": (top20, True),
+        "Model: everyone flagged (F1 cut-off)": (p_champ >= thr, True),
         "Model: expected value > 0": (ev > 0, True),
         "Perfect foresight (upper bound)": (economics.realized_offer_value(yt, clv, A) > 0, False),
     }

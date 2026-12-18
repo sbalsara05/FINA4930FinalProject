@@ -1,13 +1,13 @@
 feature,label,mean_abs_shap
-Total_Trans_Ct,"Transactions, last 12m",1.7263
-Total_Trans_Amt,"Spend, last 12m ($)",1.0011
-Total_Revolving_Bal,Revolving balance ($),0.8488
-Avg_Trans_Value,Average ticket size ($),0.6365
-Total_Amt_Chng_Q4_Q1,Spend change Q4 vs Q1,0.4365
-Total_Ct_Chng_Q4_Q1,Transaction count change Q4 vs Q1,0.3819
-Months_Inactive_12_mon,Inactive months (last 12),0.3505
-Total_Relationship_Count,Products held with bank,0.3142
-Contacts_Count_12_mon,Contacts with bank (last 12m),0.2362
-Trans_Ct_per_Product,Transactions per product held,0.1594
-Zero_Revolving_Bal,Carries no revolving balance,0.0574
-Card_Category,Card tier,0.0058
+Total_Trans_Ct,"Transactions, last 12m",1.8058
+Total_Trans_Amt,"Spend, last 12m ($)",1.2657
+Total_Revolving_Bal,Revolving balance ($),0.8626
+Avg_Trans_Value,Average ticket size ($),0.7243
+Total_Ct_Chng_Q4_Q1,Transaction count change Q4 vs Q1,0.4751
+Total_Amt_Chng_Q4_Q1,Spend change Q4 vs Q1,0.4396
+Total_Relationship_Count,Products held with bank,0.424
+Months_Inactive_12_mon,Inactive months (last 12),0.326
+Contacts_Count_12_mon,Contacts with bank (last 12m),0.2248
+Trans_Ct_per_Product,Transactions per product held,0.1671
+Zero_Revolving_Bal,Carries no revolving balance,0.1058
+Card_Category,Card tier,0.0078

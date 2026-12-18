@@ -1,16 +1,14 @@
 """Candidate models and their hyper-parameter search spaces.
 
-Models are listed from simplest to most complex. That order matters: the
-champion is the *simplest* model whose cross-validated PR-AUC is within one
-standard error of the best (see ``select_champion``), a standard
-model-risk-management choice that favours explainability when the accuracy
-difference is just noise.
+Models are listed from simplest to most complex. The champion is the model
+with the highest cross-validated PR-AUC on the training folds (see
+``select_champion``), so the choice is made before the test set is touched;
+the list order only breaks exact ties, in favour of the simpler model.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-import numpy as np
 from lightgbm import LGBMClassifier
 from scipy.stats import loguniform, randint, uniform
 from sklearn.base import clone
@@ -175,15 +173,14 @@ def build_stacking(tuned: dict[str, Pipeline], seed: int = config.RANDOM_STATE) 
 
 
 def select_champion(cv_table, order: list[str]) -> str:
-    """One-standard-error rule over models listed simplest-first.
+    """Model with the highest mean cross-validated PR-AUC (training folds only).
 
-    ``cv_table`` has columns ``model``, ``cv_pr_auc_mean`` and ``cv_pr_auc_std``.
+    ``cv_table`` has columns ``model`` and ``cv_pr_auc_mean``. Exact ties go to
+    the model listed first in ``order`` (simplest first).
     """
     t = cv_table.set_index("model")
-    best = t["cv_pr_auc_mean"].idxmax()
-    se = t.loc[best, "cv_pr_auc_std"] / np.sqrt(config.CV_FOLDS)
-    bar = t.loc[best, "cv_pr_auc_mean"] - se
+    best_score = t["cv_pr_auc_mean"].max()
     for name in order:
-        if name in t.index and t.loc[name, "cv_pr_auc_mean"] >= bar:
+        if name in t.index and t.loc[name, "cv_pr_auc_mean"] == best_score:
             return name
-    return best
+    return t["cv_pr_auc_mean"].idxmax()

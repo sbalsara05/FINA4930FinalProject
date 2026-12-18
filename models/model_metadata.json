@@ -1,17 +1,18 @@
 {
-  "champion": "lightgbm",
-  "champion_label": "LightGBM",
-  "explainer_model": "lightgbm",
+  "champion": "xgboost",
+  "champion_label": "XGBoost",
+  "explainer_model": "xgboost",
   "best_params": {
-    "colsample_bytree": 0.5165253664502742,
-    "learning_rate": 0.028115644561728076,
-    "min_child_samples": 5,
-    "n_estimators": 602,
-    "num_leaves": 9,
-    "reg_lambda": 0.1329653047440656,
-    "subsample": 0.7791132658292367
+    "colsample_bytree": 0.5171942605576092,
+    "gamma": 0.9093204020787821,
+    "learning_rate": 0.02171103454376615,
+    "max_depth": 6,
+    "min_child_weight": 1.272083045469184,
+    "n_estimators": 589,
+    "reg_lambda": 0.0420557118700721,
+    "subsample": 0.8270801311279966
   },
-  "decision_threshold_f1": 0.3940237291011296,
+  "decision_threshold_f1": 0.37421905994415283,
   "features": [
     "Card_Category",
     "Total_Relationship_Count",
@@ -35,8 +36,8 @@
     "Months_on_book": "Age proxy (correlation 0.79 with customer age)"
   },
   "fairness_audit": {
-    "min_recall_ratio": 0.8965434397429353,
-    "min_offer_rate_ratio": 0.6762406015037594,
+    "min_recall_ratio": 0.9210432084029601,
+    "min_offer_rate_ratio": 0.721019721019721,
     "min_churner_offer_rate_ratio": 0.7616385334910224
   },
   "trained_on_rows": 10127,
@@ -53,39 +54,39 @@
     "annuity_factor": 2.4869
   },
   "test_metrics": {
-    "pr_auc": 0.9506889803104704,
-    "roc_auc": 0.9895988784877674,
-    "brier": 0.028038454654757513,
-    "log_loss": 0.09634268631673457,
-    "threshold": 0.3940237291011296,
-    "precision": 0.8823529411764706,
+    "pr_auc": 0.9510207615010575,
+    "roc_auc": 0.9894704472482251,
+    "brier": 0.028118370100855827,
+    "log_loss": 0.09695577621459961,
+    "threshold": 0.37421905994415283,
+    "precision": 0.8878504672897196,
     "recall": 0.8769230769230769,
-    "f1": 0.8796296296296297,
-    "flagged_share": 0.1594274432379072,
-    "capture_top10": 0.6092307692307692,
-    "capture_top20": 0.9415384615384615,
-    "lift_top10": 6.092307692307692,
-    "pr_auc_ci_low": 0.9307311845499028,
-    "pr_auc_ci_high": 0.9669532257824389,
-    "roc_auc_ci_low": 0.9856650709833378,
-    "roc_auc_ci_high": 0.9927558586853968
+    "f1": 0.8823529411764706,
+    "flagged_share": 0.15844027640671274,
+    "capture_top10": 0.6123076923076923,
+    "capture_top20": 0.9476923076923077,
+    "lift_top10": 6.123076923076923,
+    "pr_auc_ci_low": 0.9316631632167875,
+    "pr_auc_ci_high": 0.9667401105525633,
+    "roc_auc_ci_low": 0.9854962719069149,
+    "roc_auc_ci_high": 0.9926237197797112
   },
   "cv_pr_auc": [
-    0.9605355110436852,
-    0.007309397555960042
+    0.9605950401034982,
+    0.008163781662094315
   ],
-  "book_oof_pr_auc": 0.957928766027149,
-  "book_oof_roc_auc": 0.9911118984778914,
+  "book_oof_pr_auc": 0.9583895637171669,
+  "book_oof_roc_auc": 0.9913161719512638,
   "retention_campaign_test": {
     "is_model": "True",
-    "customers_targeted": 193.0,
-    "share_targeted": 0.09526159921026653,
-    "churners_reached": 162.0,
-    "churner_coverage": 0.49846153846153846,
-    "precision": 0.8393782383419689,
-    "spend": 4945.0,
-    "net_value": 17136.194027047328,
-    "net_value_per_10k_customers": 84581.41178206973
+    "customers_targeted": 188.0,
+    "share_targeted": 0.09279368213228036,
+    "churners_reached": 159.0,
+    "churner_coverage": 0.48923076923076925,
+    "precision": 0.8457446808510638,
+    "spend": 4775.0,
+    "net_value": 16843.184462809913,
+    "net_value_per_10k_customers": 83135.16516688012
   },
   "all_best_params": {
     "logistic_regression": {

@@ -1,5 +1,5 @@
 feature_set,n_raw_features,cv_pr_auc_mean,cv_pr_auc_std,proxy_auc_Female,proxy_auc_Age 50+,proxy_auc_Married
-All 18 columns,18,0.9725,0.0057,1.0,1.0,1.0
-Drop 6 demographic fields,12,0.9673,0.0056,0.7846,0.8832,0.6316
-"... and credit limit, utilization",10,0.9648,0.006,0.6573,0.8845,0.632
-... and tenure = final model,9,0.9606,0.0084,0.6606,0.5916,0.6148
+All 18 columns,18,0.973,0.0068,1.0,1.0,1.0
+Drop 6 demographic fields,12,0.9683,0.0062,0.7814,0.8803,0.6293
+"... and credit limit, utilization",10,0.9665,0.0056,0.6524,0.8817,0.6299
+... and tenure = final model,9,0.9602,0.0075,0.6546,0.5863,0.6096

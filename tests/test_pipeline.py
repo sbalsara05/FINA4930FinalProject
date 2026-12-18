@@ -121,7 +121,7 @@ def test_customer_value_is_non_negative(dataset):
     assert v["annual_revenue"].mean() > 0
 
 
-def test_one_standard_error_rule_prefers_simpler_model():
+def test_champion_is_best_cross_validated_model():
     t = pd.DataFrame(
         {
             "model": ["simple", "complex"],
@@ -129,6 +129,6 @@ def test_one_standard_error_rule_prefers_simpler_model():
             "cv_pr_auc_std": [0.01, 0.01],
         }
     )
-    assert select_champion(t, ["simple", "complex"]) == "simple"
-    t.loc[0, "cv_pr_auc_mean"] = 0.90
     assert select_champion(t, ["simple", "complex"]) == "complex"
+    t.loc[0, "cv_pr_auc_mean"] = 0.952  # exact tie goes to the simpler model
+    assert select_champion(t, ["simple", "complex"]) == "simple"
